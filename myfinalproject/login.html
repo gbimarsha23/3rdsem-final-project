@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | FITFLOW</title>
+  <link rel="stylesheet" href="style-main.css">
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff3c3c, #ff7a18);
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 350px;
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: #252525;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      outline: none;
+    }
+
+    .btn-cta {
+      width: 100%;
+      padding: 12px;
+      background: orange;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      font-size: 16px;
+    }
+
+    a {
+      color: orange;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>FIT<span style="color:orange;">FLOW</span></h2>
+
+   <!-- FIXED FORM --> 
+    <form onsubmit="login(event)"> 
+      <input id="user" type="text" placeholder="Email" required> <input id="pass" type="password" placeholder="Password" required> 
+      <!-- submit button --> 
+       <button type="submit" class="btn-cta"> Enter HOME </button> 
+      </form>
+
+    <p style="margin-top:15px;">
+      New here?
+      <a href="register.html">Register Now</a>
+    </p>
+  </div>
+
+  <!-- FIXED SCRIPT -->
+  <script>
+    function login(e) {
+      e.preventDefault(); // stop page reload
+
+      const email = document.getElementById("user").value;
+      const password = document.getElementById("pass").value;
+
+      if (email && password) {
+        // redirect to homepage
+        window.location.href = "homepage.html";
+      } else {
+        alert("Please fill all fields");
+      }
+    }
+  </script>
+
+</body>
+</html>
